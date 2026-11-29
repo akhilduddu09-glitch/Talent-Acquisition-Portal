@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>TalentPortal | Candidate Dashboard</title>
+
+    <link rel="stylesheet" href="style.css">
+
+</head>
+
+<body class="dashboard-body">
+
+
+<header class="navbar">
+
+    <div class="nav-brand">
+
+        <div class="brand-logo">
+            T
+        </div>
+
+        <div>
+            Talent<span>Portal</span>
+        </div>
+
+    </div>
+
+
+    <div class="nav-right">
+
+        <div class="user-info">
+
+            <div
+                class="user-name"
+                id="navUserName">
+                Candidate
+            </div>
+
+            <div
+                class="user-role"
+                id="navUserRole">
+                Candidate
+            </div>
+
+        </div>
+
+
+        <button
+            class="logout-button"
+            onclick="logout()">
+
+            Logout
+
+        </button>
+
+    </div>
+
+</header>
+
+
+
+<main class="dashboard-container">
+
+
+    <!-- WELCOME -->
+
+    <section class="dashboard-header">
+
+        <h1>
+            Welcome back,
+            <span id="welcomeName">
+                Candidate
+            </span>!
+        </h1>
+
+        <p>
+            Discover opportunities that match your
+            skills and track your applications.
+        </p>
+
+    </section>
+
+
+
+    <!-- STATISTICS -->
+
+    <div class="stats-grid">
+
+
+        <div class="stat-card">
+
+            <h3>
+                AVAILABLE JOBS
+            </h3>
+
+            <div
+                class="stat-number"
+                id="jobCount">
+
+                0
+
+            </div>
+
+        </div>
+
+
+        <div class="stat-card">
+
+            <h3>
+                MY APPLICATIONS
+            </h3>
+
+            <div
+                class="stat-number"
+                id="applicationCount">
+
+                0
+
+            </div>
+
+        </div>
+
+
+        <div class="stat-card">
+
+            <h3>
+                SHORTLISTED
+            </h3>
+
+            <div
+                class="stat-number"
+                id="shortlistedCount">
+
+                0
+
+            </div>
+
+        </div>
+
+
+        <div class="stat-card">
+
+            <h3>
+                INTERVIEWS
+            </h3>
+
+            <div
+                class="stat-number"
+                id="interviewCount">
+
+                0
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+
+    <!-- JOB SEARCH -->
+
+    <section class="section">
+
+
+        <div class="section-header">
+
+            <h2>
+                Explore Jobs
+            </h2>
+
+        </div>
+
+
+        <div class="search-box">
+
+            <input
+                type="text"
+                id="searchInput"
+                placeholder="Search jobs by title, company, location or skills..."
+                onkeyup="searchJobs()">
+
+
+            <button
+                type="button"
+                onclick="searchJobs()">
+
+                Search
+
+            </button>
+
+        </div>
+
+
+        <div
+            class="job-grid"
+            id="jobsContainer">
+
+            <div class="empty-state">
+
+                Loading available jobs...
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+
+    <!-- APPLICATIONS -->
+
+    <section class="section">
+
+
+        <div class="section-header">
+
+            <h2>
+                My Applications
+            </h2>
+
+        </div>
+
+
+        <div
+            class="application-list"
+            id="applicationsContainer">
+
+            <div class="empty-state">
+
+                Loading applications...
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+</main>
+
+
+<script src="candidate-dashboard.js"></script>
+
+</body>
+
+</html> 

@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>TalentPortal | Company Dashboard</title>
+
+    <link rel="stylesheet" href="style.css">
+
+</head>
+
+<body class="dashboard-body">
+
+
+<header class="navbar">
+
+    <div class="nav-brand">
+
+        <div class="brand-logo">
+            T
+        </div>
+
+        <div>
+            Talent<span>Portal</span>
+        </div>
+
+    </div>
+
+
+    <div class="nav-right">
+
+        <div class="user-info">
+
+            <div
+                class="user-name"
+                id="navUserName">
+
+                Company
+
+            </div>
+
+            <div
+                class="user-role"
+                id="navUserRole">
+
+                Company
+
+            </div>
+
+        </div>
+
+
+        <button
+            class="logout-button"
+            onclick="logout()">
+
+            Logout
+
+        </button>
+
+    </div>
+
+</header>
+
+
+
+<main class="dashboard-container">
+
+
+    <!-- WELCOME -->
+
+    <section class="dashboard-header">
+
+        <h1>
+
+            Welcome,
+
+            <span id="companyWelcomeName">
+                Company
+            </span>!
+
+        </h1>
+
+        <p>
+            Manage your job openings,
+            applicants and recruitment process.
+        </p>
+
+    </section>
+
+
+
+    <!-- STATISTICS -->
+
+    <div class="stats-grid">
+
+
+        <div class="stat-card">
+
+            <h3>
+                MY JOBS
+            </h3>
+
+            <div
+                class="stat-number"
+                id="companyJobCount">
+
+                0
+
+            </div>
+
+        </div>
+
+
+        <div class="stat-card">
+
+            <h3>
+                APPLICANTS
+            </h3>
+
+            <div
+                class="stat-number"
+                id="companyApplicantCount">
+
+                0
+
+            </div>
+
+        </div>
+
+
+        <div class="stat-card">
+
+            <h3>
+                SHORTLISTED
+            </h3>
+
+            <div
+                class="stat-number"
+                id="companyShortlistedCount">
+
+                0
+
+            </div>
+
+        </div>
+
+
+        <div class="stat-card">
+
+            <h3>
+                INTERVIEWS
+            </h3>
+
+            <div
+                class="stat-number"
+                id="companyInterviewCount">
+
+                0
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+
+    <!-- CREATE JOB -->
+
+    <section class="section">
+
+        <div class="section-header">
+
+            <h2 id="jobFormHeading">
+                Create New Job
+            </h2>
+
+        </div>
+
+
+        <form
+            id="jobForm"
+            class="job-form">
+
+
+            <div>
+
+                <label for="jobTitle">
+                    Job Title
+                </label>
+
+                <input
+                    type="text"
+                    id="jobTitle"
+                    placeholder="e.g. Java Developer"
+                    required>
+
+            </div>
+
+
+            <div>
+
+                <label for="jobLocation">
+                    Location
+                </label>
+
+                <input
+                    type="text"
+                    id="jobLocation"
+                    placeholder="e.g. Hyderabad"
+                    required>
+
+            </div>
+
+
+            <div>
+
+                <label for="jobSkills">
+                    Required Skills
+                </label>
+
+                <input
+                    type="text"
+                    id="jobSkills"
+                    placeholder="Java, Spring Boot, MySQL"
+                    required>
+
+            </div>
+
+
+            <div>
+
+                <label for="jobType">
+                    Job Type
+                </label>
+
+                <select
+                    id="jobType"
+                    required>
+
+                    <option value="">
+                        Select Job Type
+                    </option>
+
+                    <option value="FULL-TIME">
+                        Full Time
+                    </option>
+
+                    <option value="PART-TIME">
+                        Part Time
+                    </option>
+
+                    <option value="INTERNSHIP">
+                        Internship
+                    </option>
+
+                    <option value="CONTRACT">
+                        Contract
+                    </option>
+
+                </select>
+
+            </div>
+
+
+            <div class="full-width">
+
+                <label for="jobDescription">
+                    Job Description
+                </label>
+
+                <textarea
+                    id="jobDescription"
+                    placeholder="Enter job description..."
+                    required></textarea>
+
+            </div>
+
+
+            <div class="form-actions">
+
+                <button
+                    type="submit"
+                    class="btn btn-primary"
+                    id="createJobButton">
+
+                    Create Job
+
+                </button>
+
+
+                <button
+                    type="button"
+                    class="btn btn-secondary"
+                    id="cancelEditButton"
+                    onclick="cancelEdit()"
+                    style="display:none;">
+
+                    Cancel Edit
+
+                </button>
+
+            </div>
+
+
+            <div
+                id="jobFormMessage"
+                class="full-width">
+
+            </div>
+
+        </form>
+
+    </section>
+
+
+
+    <!-- MY JOBS -->
+
+    <section class="section">
+
+        <div class="section-header">
+
+            <h2>
+                My Job Openings
+            </h2>
+
+        </div>
+
+
+        <div
+            class="job-grid"
+            id="companyJobsContainer">
+
+            <div class="empty-state">
+
+                Loading your jobs...
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+
+    <!-- APPLICANTS -->
+
+    <section class="section">
+
+        <div class="section-header">
+
+            <h2>
+                Applicants
+            </h2>
+
+        </div>
+
+
+        <div
+            id="applicantsContainer">
+
+            <div class="empty-state">
+
+                Loading applicants...
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+</main>
+
+
+<script src="company-dashboard.js"></script>
+
+</body>
+
+</html>
